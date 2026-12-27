@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>26/12 - رغد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141416;
+      --card: #1c1c1f;
+      --border: #2a2a2e;
+      --accent: #c8b69e;
+      --text: #eae6e1;
+      --muted: #8e8a84;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #splash h1 {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: clamp(2rem, 4.8vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--text);
+      max-width: 680px;
+      text-wrap: balance;
+    }
+
+    #splash .date {
+      margin-top: 20px;
+      font-size: 1.05rem;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #splash .hint {
+      margin-top: 48px;
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(142, 138, 132, 0.75);
+    }
+
+    main {
+      max-width: 680px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 56px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    main.show { opacity: 1; }
+
+    .top-date {
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 0.26em;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quote-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 56px 8px;
+    }
+
+    .verse-lines {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: clamp(1.55rem, 4.2vw, 2.35rem);
+      line-height: 1.95;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 620px;
+    }
+
+    .quote-source {
+      margin-top: 24px;
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: rgba(200, 182, 158, 0.45);
+      margin-bottom: 48px;
+    }
+
+    .song-card {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+    }
+
+    .song-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .song-title {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .song-meta {
+      margin-top: 2px;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    .song-meta span.artist { color: var(--accent); }
+
+    .embed-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0e0e10;
+      border: 1px solid var(--border);
+    }
+
+    .embed-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .links-row {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      font-weight: 300;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .links-row a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .local-player {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .play-btn:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 3px;
+      cursor: pointer;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .file-label {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      align-self: flex-start;
+    }
+
+    .file-label:hover { color: var(--accent); }
+    #audioInput { display: none; }
+
+    footer {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    .replay-btn {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 300;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .replay-btn:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <div id="splash" role="dialog" aria-label="رسالة ترحيب">
+    <h1 dir="ltr">Happy birthday, my love Raghad, I love you</h1>
+    <div class="date">26/12</div>
+    <span class="hint">اضغطي للمتابعة</span>
+  </div>
+
+  <main id="main">
+    <header class="top-date">26/12</header>
+
+    <section class="quote-section" aria-live="polite">
+      <div class="verse-lines">
+        <p id="line1"></p>
+        <p id="line2"></p>
+      </div>
+      <div class="quote-source" id="source"></div>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section class="song-card" aria-label="أغنية نوال">
+      <div class="song-header">
+        <div>
+          <h2 class="song-title">ياللي ما حبيت عمري إلا منك</h2>
+          <p class="song-meta"><span class="artist">نوال</span> · ماي عيني · 2009</p>
+        </div>
+      </div>
+
+      <div class="embed-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/1RliVvRV1_U?rel=0&modestbranding=1"
+          title="نوال - ماي عيني (ياللي ما حبيت عمري إلا منك)"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+      </div>
+
+      <p class="links-row">
+        <span>الاستماع أيضاً عبر:</span>
+        <a href="https://www.youtube.com/watch?v=1RliVvRV1_U" target="_blank" rel="noopener noreferrer">يوتيوب</a>
+        <span>·</span>
+        <a href="https://play.anghami.com/song/170742490" target="_blank" rel="noopener noreferrer">أنغامي</a>
+      </p>
+
+      <div class="local-player">
+        <div class="controls">
+          <button type="button" class="play-btn" id="playBtn" aria-label="تشغيل">
+            <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+          </button>
+          <div class="progress-wrap">
+            <input type="range" id="seekBar" dir="ltr" value="0" min="0" max="100" step="0.1" disabled />
+            <div class="time-row">
+              <span id="curTime">0:00</span>
+              <span id="durTime">0:00</span>
+            </div>
+          </div>
+        </div>
+        <label class="file-label" for="audioInput">أو اختيار ملف صوتي (MP3) من الجهاز</label>
+        <input type="file" id="audioInput" accept="audio/*" />
+        <audio id="audio"></audio>
+      </div>
+    </section>
+
+    <footer>
+      <span>26/12</span>
+      <span>·</span>
+      <span>رغد</span>
+      <span>·</span>
+      <button type="button" class="replay-btn" id="replayBtn">إعادة الإهداء</button>
+    </footer>
+  </main>
+
+  <script>
+    const splash = document.getElementById('splash');
+    const main = document.getElementById('main');
+    const replayBtn = document.getElementById('replayBtn');
+    let hideTimer;
+
+    function showMain() {
+      clearTimeout(hideTimer);
+      splash.classList.add('hide');
+      main.classList.add('show');
+    }
+
+    function openSplash() {
+      splash.classList.remove('hide');
+      main.classList.remove('show');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(showMain, 3500);
+    }
+
+    splash.addEventListener('click', showMain);
+    replayBtn.addEventListener('click', openSplash);
+    hideTimer = setTimeout(showMain, 3500);
+
+    const quotes = [
+      { first: 'ياللي ما حبيت عمري إلا منك', second: 'منهو يقدر يشغل التفكير عنك؟', source: 'نوال — ماي عيني' },
+      { first: 'لو عطيتك ماي عيني مو كثير', second: 'لو تشاركني سنيني مو كثير', source: 'نوال — ماي عيني' },
+      { first: 'جابك الله لي هدية من السما', second: 'جيت مثل الشوف لعيون العمى', source: 'نوال — ماي عيني' },
+      { first: 'يا بعدهم كلهم، يا سراجي بينهم', second: 'عطني من دنياك حبك، واترك الباقي لهم', source: 'عبدالمجيد عبدالله — يا بعدهم كلهم' },
+      { first: 'تختفي الشمس وضياها، ترحل القمرة وسناها', second: 'وينتهي العالم وراها، إنت تغني عنهم', source: 'عبدالمجيد عبدالله — يا بعدهم كلهم' },
+      { first: 'الله ما أكبر غلاك، ينبض بحبك فؤادي', second: 'من يشبهك يا ملاك، من يشبهك يا ودادي؟', source: 'عبدالمجيد عبدالله — رهيب' },
+      { first: 'أبيها بس، هذي اللي أبيها', second: 'تفرج ضيقة الدنيا بضحكة، بعمري وبحياتي أشتريها', source: 'عبدالمجيد عبدالله — أبيها' },
+      { first: 'الأماكن كلها مشتاقة لك', second: 'والعيون اللي انرسَم فيها خيالك', source: 'محمد عبده — الأماكن' },
+      { first: 'كل شي حولي يذكّرني بشي', second: 'حتى صوتي وضحكتي لك فيها شي', source: 'محمد عبده — الأماكن' },
+      { first: 'مذهلة.. ماهي بس قصة حسن', second: 'كل شي فيها طبيعي ومو طبيعي، أجمل من الأخيلة', source: 'محمد عبده — مذهلة' },
+      { first: 'أنا أحبك ولا فكّرت أخونك', second: 'وقلبي بالهوى عايش يصونك', source: 'راشد الماجد — أنا أحبك' },
+      { first: 'آه يا عمري عليك، كل شي يعجبني فيك', second: 'لو تغيب شوي عني، أنا يا عمري أجيك', source: 'راشد الماجد — أنا أحبك' },
+      { first: 'أحبكِ جداً.. وأعرف أنكِ ستّ النساء', second: 'وليس لديّ بديل', source: 'كاظم الساهر — أحبك جداً' },
+      { first: 'لو خيّروني.. لكررتُ حبكِ', second: 'للمرة الثانية', source: 'كاظم الساهر — أحبك جداً' },
+      { first: 'إنت عمري اللي ابتدى بنورك صباحه', second: 'يا حياة قلبي يا أغلى من حياتي', source: 'أم كلثوم — إنت عمري' },
+      { first: 'لو حبنا غلطة.. تركنا غلطانين', second: 'ما زال عشقانين.. مع بعض مرتاحين', source: 'وائل كفوري — لو حبنا غلطة' },
+      { first: 'لِعَيْنَيْكِ مَا يَلْقَى الْفُؤَادُ وَمَا لَقِي', second: 'وَلِلْحُبِّ مَا لَمْ يَبْقَ مِنِّي وَمَا بَقِي', source: 'أبو الطيب المتنبي' },
+      { first: 'وَمَا كُنْتُ مِمَّنْ يَدْخُلُ الْعِشْقُ قَلْبَهُ', second: 'وَلَكِنَّ مَنْ يُبْصِرْ جُفُونَكِ يَعْشَقِ', source: 'أبو الطيب المتنبي' },
+      { first: 'الْحُبُّ مَا مَنَعَ الْكَلَامَ الْأَلْسُنَا', second: 'وَأَلَذُّ شَكْوَى عَاشِقٍ مَا أَعْلَنَا', source: 'أبو الطيب المتنبي' },
+      { first: 'أُحِبُّكِ فَوْقَ مَا تَسَعُ الْقُلُوبُ', second: 'وَخَيَّلَ شَاعِرٌ وَوَعَى حَبِيبُ', source: 'إلياس أبو شبكة' },
+      { first: 'عَيْنَاكِ غَابَتَا نَخِيلٍ سَاعَةَ السَّحَرْ', second: 'أَوْ شُرْفَتَانِ رَاحَ يَنْأَى عَنْهُمَا الْقَمَرْ', source: 'بدر شاكر السياب' },
+      { first: 'عَيْنَاكِ حِينَ تَبْسِمَانِ تُورِقُ الْكُرُومْ', second: 'وَتَرْقُصُ الْأَضْوَاءُ كَالْأَقْمَارِ فِي نَهَرْ', source: 'بدر شاكر السياب' },
+      { first: 'وَلَقَدْ ذَكَرْتُكِ وَالرِّمَاحُ نَوَاهِلٌ', second: 'مِنِّي وَبِيضُ الْهِنْدِ تَقْطُرُ مِنْ دَمِي', source: 'عنترة بن شداد' },
+      { first: 'فَوَدِدْتُ تَقْبِيلَ السُّيُوفِ لِأَنَّهَا', second: 'لَمَعَتْ كَبَارِقِ ثَغْرِكِ الْمُتَبَسِّمِ', source: 'عنترة بن شداد' },
+      { first: 'وَمَا حُبُّ الدِّيَارِ شَغَفْنَ قَلْبِي', second: 'وَلَكِنْ حُبُّ مَنْ سَكَنَ الدِّيَارَا', source: 'قيس بن الملوح' },
+      { first: 'وَإِنِّي لَأَهْوَى النَّوْمَ فِي غَيْرِ حِينِهِ', second: 'لَعَلَّ لِقَاءً فِي الْمَنَامِ يَكُونُ', source: 'قيس بن ذريح' },
+      { first: 'نَقِّلْ فُؤَادَكَ حَيْثُ شِئْتَ مِنَ الْهَوَى', second: 'مَا الْحُبُّ إِلَّا لِلْحَبِيبِ الْأَوَّلِ', source: 'أبو تمام' },
+      { first: 'إِنَّ الْعُيُونَ الَّتِي فِي طَرْفِهَا حَوَرٌ', second: 'قَتَلْنَنَا ثُمَّ لَمْ يُحْيِينَ قَتْلَانَا', source: 'جرير' }
+    ];
+
+    const KEY = 'raghad_2612_last_entry_index';
+    let idx = Math.floor(Math.random() * quotes.length);
+    try {
+      const prev = parseInt(localStorage.getItem(KEY), 10);
+      if (Number.isInteger(prev) && idx === prev) {
+        idx = (idx + 1 + Math.floor(Math.random() * (quotes.length - 1))) % quotes.length;
+      }
+      localStorage.setItem(KEY, String(idx));
+    } catch {}
+
+    const q = quotes[idx];
+    document.getElementById('line1').textContent = q.first;
+    document.getElementById('line2').textContent = q.second;
+    document.getElementById('source').textContent = '— ' + q.source;
+
+    const audio = document.getElementById('audio');
+    const audioInput = document.getElementById('audioInput');
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const seekBar = document.getElementById('seekBar');
+    const curTime = document.getElementById('curTime');
+    const durTime = document.getElementById('durTime');
+    let objUrl = null;
+
+    function fmt(s) {
+      if (!isFinite(s) || s < 0) return '0:00';
+      return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    }
+
+    function setPlayingIcon(playing) {
+      playIcon.innerHTML = playing
+        ? '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>'
+        : '<polygon points="6 3 20 12 6 21 6 3"></polygon>';
+    }
+
+    audioInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (objUrl) URL.revokeObjectURL(objUrl);
+      objUrl = URL.createObjectURL(file);
+      audio.src = objUrl;
+      seekBar.disabled = false;
+      audio.play().catch(() => {});
+    });
+
+    playBtn.addEventListener('click', () => {
+      if (!audio.src) { audioInput.click(); return; }
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    });
+
+    audio.addEventListener('play', () => setPlayingIcon(true));
+    audio.addEventListener('pause', () => setPlayingIcon(false));
+    audio.addEventListener('loadedmetadata', () => { durTime.textContent = fmt(audio.duration); });
+    audio.addEventListener('timeupdate', () => {
+      curTime.textContent = fmt(audio.currentTime);
+      if (audio.duration > 0) seekBar.value = (audio.currentTime / audio.duration) * 100;
+    });
+    audio.addEventListener('ended', () => { setPlayingIcon(false); curTime.textContent = '0:00'; seekBar.value = 0; });
+    seekBar.addEventListener('input', () => {
+      if (audio.duration > 0) audio.currentTime = (seekBar.value / 100) * audio.duration;
+    });
+  </script>
+</body>
+</html>
